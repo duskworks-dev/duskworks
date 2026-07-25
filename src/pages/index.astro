@@ -1,8 +1,56 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Projects from "../components/Projects.astro";
+import Footer from "../components/Footer.astro";
 ---
 
 <BaseLayout>
-  <h1 class="text-3xl font-bold underline">duskworks</h1>
-  <p>This is a test</p>
+  <Header />
+
+  <section class="border-t border-line bg-ink px-6 py-24 md:px-12 lg:px-20">
+    <div class="mx-auto max-w-3xl">
+      <h2
+        class="font-display text-3xl font-bold tracking-tight text-bone md:text-4xl"
+      >
+        Small scope. High craft.
+      </h2>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-fog">
+        We ship focused products — not platforms. Every project starts with a
+        clear job to be done, stays lean through the build, and leaves room for
+        the details that make software feel finished.
+      </p>
+    </div>
+  </section>
+
+  <Projects />
+
+  <section
+    id="contact"
+    class="border-t border-line bg-ink px-6 py-28 md:px-12 lg:px-20"
+  >
+    <div class="mx-auto max-w-3xl">
+      <h2
+        class="font-display text-3xl font-bold tracking-tight text-bone md:text-4xl"
+      >
+        Have something in mind?
+      </h2>
+      <p class="mt-5 max-w-md text-lg leading-relaxed text-fog">
+        Collaborations, commissions, or just a good idea at the wrong hour —
+        write us.
+      </p>
+      <a
+        href="mailto:admin@duskworks.dev"
+        class="group mt-10 inline-flex items-baseline gap-3 font-display text-2xl font-semibold text-bone transition-colors hover:text-fog md:text-3xl"
+      >
+        admin@duskworks.dev
+        <span
+          class="text-lg transition-transform duration-300 group-hover:translate-x-1"
+          aria-hidden="true">→</span
+        >
+      </a>
+    </div>
+  </section>
+
+  <Footer />
 </BaseLayout>

@@ -1,0 +1,75 @@
+---
+const projects = [
+  //   {
+  //     name: "Harbor",
+  //     blurb: "Local-first notes that sync when you want them to.",
+  //     status: "in progress",
+  //   },
+  //   {
+  //     name: "Ledgerline",
+  //     blurb: "A calm expense tracker for freelancers who hate spreadsheets.",
+  //     status: "sketch",
+  //   },
+  //   {
+  //     name: "Signalroom",
+  //     blurb: "Tiny status pages with zero ceremony.",
+  //     status: "shipping soon",
+  //   },
+  {
+    name: "probbit",
+    blurb:
+      "Prediction market robotrader that trades on the wisdom of the crowd.",
+    status: "in progress",
+  },
+  {
+    name: "creator-crm",
+    blurb: "Find sponsors that align with your values, content, and audience.",
+    status: "in progress",
+  },
+  {
+    name: "prospectore",
+    blurb:
+      "Web-based mineral prospectivity mapping tool for small-scale prospectors, rockhounds, claim researchers, and the geo-curious",
+    status: "in progress",
+  },
+  {
+    name: "gearbrain",
+    blurb: "A second brain for music hardware & software for busy musicians",
+    status: "in progress",
+  },
+];
+---
+
+<section
+  id="work"
+  class="border-t border-line bg-ink-soft px-6 py-24 md:px-12 lg:px-20"
+>
+  <div class="mx-auto max-w-3xl">
+    <h2
+      class="font-display text-3xl font-bold tracking-tight text-bone md:text-4xl"
+    >
+      On the bench
+    </h2>
+    <p class="mt-4 max-w-md text-fog">
+      Experiments and products currently taking shape after sunset.
+    </p>
+
+    <ul class="mt-14 divide-y divide-line">
+      {
+        projects.map((project) => (
+          <li class="group flex flex-col gap-2 py-8 first:pt-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+            <div>
+              <h3 class="font-display text-xl font-semibold text-bone transition-colors group-hover:text-fog">
+                {project.name}
+              </h3>
+              <p class="mt-2 max-w-md text-fog">{project.blurb}</p>
+            </div>
+            <span class="shrink-0 font-display text-xs font-medium uppercase tracking-widest text-mute">
+              {project.status}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,1 +1,110 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Figtree", sans-serif;
+
+  --color-ink: #000000;
+  --color-ink-soft: #0a0a0a;
+  --color-fog: #8a8a8a;
+  --color-bone: #ededed;
+  --color-mute: #3f3f3f;
+  --color-line: #1a1a1a;
+  --color-ember: #f5f5f5;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-ink);
+    color: var(--color-bone);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-bone) 28%, transparent);
+    color: var(--color-bone);
+  }
+}
+
+.hero-wordmark {
+  background-image: linear-gradient(
+    165deg,
+    #ffffff 0%,
+    var(--color-bone) 28%,
+    #8a8a8a 58%,
+    #2a2a2a 82%,
+    var(--color-ink) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ascii-field {
+  opacity: 0;
+  animation: ascii-in 1.2s ease 0.15s forwards;
+}
+
+@keyframes ascii-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.anim-rise {
+  animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-rise-delay-1 {
+  animation-delay: 0.12s;
+}
+
+.anim-rise-delay-2 {
+  animation-delay: 0.24s;
+}
+
+.anim-rise-delay-3 {
+  animation-delay: 0.38s;
+}
+
+.anim-fade {
+  animation: fade-in 1.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ascii-field,
+  .anim-rise,
+  .anim-fade {
+    animation: none;
+    opacity: 1;
+  }
+}
