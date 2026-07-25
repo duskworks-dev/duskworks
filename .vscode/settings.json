@@ -9,9 +9,13 @@
         100
     ],
     "files.exclude": {
+        "**/.astro": true,
+        "**/dist": true,
         "**/node_modules": true
     },
     "search.exclude": {
+        "**/.astro": true,
+        "**/dist": true,
         "**/node_modules": true
     },
     "[typescript]": {

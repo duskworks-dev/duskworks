@@ -1,0 +1,17 @@
+---
+
+---
+
+<canvas
+  id="ascii-field"
+  class="ascii-field absolute inset-0 h-full w-full"
+  aria-hidden="true"></canvas>
+
+<script>
+  import { mountAsciiField } from "../lib/ascii-field";
+
+  const canvas = document.getElementById("ascii-field");
+  if (canvas instanceof HTMLCanvasElement) {
+    mountAsciiField(canvas);
+  }
+</script>
