@@ -1,0 +1,22 @@
+---
+import "../styles/global.css";
+
+const { title = "duskworks", children } = Astro.props as {
+  title?: string;
+  children: HTMLElement;
+};
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body class="bg-gray-900 text-white">
+    <main class="container mx-auto">{children}</main>
+  </body>
+</html>
